@@ -47,25 +47,16 @@ def get_definitions(data_source=None):
 def _analyze_data_source(data_source, definitions):
     """
     Analyze data source to extract field information.
-<<<<<<< HEAD
     
     Args:
         data_source (dict): Source data to analyze
         definitions (dict): Current definitions to update
     
-=======
-
-    Args:
-        data_source (dict): Source data to analyze
-        definitions (dict): Current definitions to update
-
->>>>>>> origin/ai-fix-task_1_10fdcb
     Returns:
         dict: Updated definitions
     """
     if not isinstance(data_source, dict):
         return definitions
-<<<<<<< HEAD
     
     # Check for available_qty field (new standard)
     # Also handle backward compatibility with 'stock' field name
@@ -82,31 +73,17 @@ def _analyze_data_source(data_source, definitions):
         if field == 'stock' and 'legacy_field' in definitions["fields"]["available_qty"]:
             # Skip adding 'stock' as separate field since it was mapped to available_qty
             continue
-=======
-
-    # Check for available_qty field
-    if 'available_qty' in data_source:
-        definitions["fields"]["available_qty"]["current_value"] = data_source['available_qty']
-
-    # Add any additional fields from data_source
-    for field, value in data_source.items():
->>>>>>> origin/ai-fix-task_1_10fdcb
         if field not in definitions["fields"]:
             definitions["fields"][field] = {
                 "type": type(value).__name__,
                 "value": value,
                 "description": f"Additional field from data source"
             }
-<<<<<<< HEAD
     
-=======
-
->>>>>>> origin/ai-fix-task_1_10fdcb
     return definitions
 
 
 if __name__ == "__main__":
-<<<<<<< HEAD
     # Test the function with new field name
     print("Test 1: New field name 'available_qty'")
     test_data = {"item_id": "TEST123", "available_qty": 15}
@@ -127,12 +104,3 @@ if __name__ == "__main__":
         if field == 'available_qty' and 'legacy_field' in info:
             desc += f" (mapped from legacy field: {info['legacy_field']})"
         print(f"  {field}: {desc}")
-=======
-    # Test the function
-    test_data = {"item_id": "TEST123", "available_qty": 15}
-    definitions = get_definitions(test_data)
-
-    print("Field Definitions:")
-    for field, info in definitions["fields"].items():
-        print(f"  {field}: {info.get('description', 'No description')}")
->>>>>>> origin/ai-fix-task_1_10fdcb
