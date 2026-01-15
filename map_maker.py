@@ -1,6 +1,6 @@
 """
 Map Maker Module
-Handles data mapping and definitions for the service_alpha application.
+Handles data mapping and definitions for the service_beta application.
 """
 
 def get_definitions(data_source=None):
